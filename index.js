@@ -45,7 +45,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
     if (!channel || !channel.isTextBased()) return;
 
     await channel.send({
-      content: `**${member}** just joined **VILE**.`,
+      content: `**${member}** just joined **22**.`,
       allowedMentions: { users: [member.id] }
     });
 
