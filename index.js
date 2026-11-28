@@ -27,7 +27,7 @@ const COLOR = 0x56015A;
 
 // BOT READY
 client.once(Events.ClientReady, (bot) => {
-  console.log(`VILE is online as ${bot.user.tag}!`);
+  console.log(`22 is online as ${bot.user.tag}!`);
 
 });
 
@@ -275,7 +275,7 @@ client.on(Events.MessageCreate, async (message) => {
       .setColor(COLOR)
       .setTitle(`${user.username}'s Avatar`)
       .setImage(avatarURL)
-      .setFooter({ text: 'VILE • Avatar' })
+      .setFooter({ text: '22 • Avatar' })
       .setTimestamp();
 
     return message.channel.send({
@@ -317,7 +317,7 @@ client.on(Events.MessageCreate, async (message) => {
       .setColor(COLOR)
       .setTitle(`${user.username}'s Banner`)
       .setImage(bannerURL)
-      .setFooter({ text: 'VILE • Banner' })
+      .setFooter({ text: '22 • Banner' })
       .setTimestamp();
 
     return message.channel.send({
@@ -406,12 +406,12 @@ client.on(Events.MessageCreate, async (message) => {
 
       const embed = new EmbedBuilder()
         .setColor(COLOR)
-        .setTitle('VILE • Love Calculator')
+        .setTitle('22 • Love Calculator')
         .setDescription(
           `💘 **${firstUser.username}** + **${secondUser.username}**`
         )
         .setImage('attachment://ship.png')
-        .setFooter({ text: 'VILE • Love Calculator' })
+        .setFooter({ text: '22 • Love Calculator' })
         .setTimestamp();
 
       return message.channel.send({
@@ -468,7 +468,7 @@ client.on(Events.MessageCreate, async (message) => {
         `👋 **${message.author.username}** slapped **${target.username}**!`
       )
       .setImage(randomGif)
-      .setFooter({ text: 'VILE • Slap' })
+      .setFooter({ text: '22 • Slap' })
       .setTimestamp();
 
     return message.channel.send({
@@ -505,7 +505,7 @@ client.on(Events.MessageCreate, async (message) => {
         `🤗 **${message.author.username}** gave **${target.username}** a big hug! ❤️`
       )
       .setImage(randomGif)
-      .setFooter({ text: 'VILE • Hugs & Love' })
+      .setFooter({ text: '22 • Hugs & Love' })
       .setTimestamp();
 
     return message.channel.send({
