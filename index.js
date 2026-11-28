@@ -1,4 +1,3 @@
-
 const {
   Client,
   GatewayIntentBits,
@@ -22,6 +21,7 @@ const client = new Client({
 const ROLE_ID = '1573097204862943262';
 const WELCOME_CHANNEL_ID = '1573121519830171839';
 const MODLOG_CHANNEL_ID = '1573136589737951283';
+const GREETING_CHANNEL_ID = '1573083416533147800';
 
 const PREFIX = '!';
 const COLOR = 0x56015A;
@@ -29,6 +29,22 @@ const COLOR = 0x56015A;
 // BOT READY
 client.once(Events.ClientReady, (bot) => {
   console.log(`VILE is online as ${bot.user.tag}!`);
+
+  // Svaka 2 sata šalje poruku u welcome kanal
+  const greetingChannel = bot.channels.cache.get(GREETING_CHANNEL_ID);
+
+  if (greetingChannel && greetingChannel.isTextBased()) {
+    const sendGreeting = () => {
+      greetingChannel.send('cao ajlic').catch((error) => {
+        console.error('Periodic greeting error:', error);
+      });
+    };
+
+    // Prva poruka nakon 2 sata od pokretanja bota
+    setInterval(sendGreeting, 2 * 60 * 60 * 1000);
+  } else {
+    console.error('Greeting channel not found or is not text-based.');
+  }
 });
 
 // WELCOME + AUTO ROLE
