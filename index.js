@@ -28,6 +28,7 @@ const COLOR = 0x56015A;
 // BOT READY
 client.once(Events.ClientReady, (bot) => {
   console.log(`VILE is online as ${bot.user.tag}!`);
+
 });
 
 // WELCOME + AUTO ROLE
@@ -430,6 +431,50 @@ client.on(Events.MessageCreate, async (message) => {
         ]
       });
     }
+  }
+
+  // SLAP
+  if (command === 'slap') {
+    const target = message.mentions.users.first();
+
+    if (!target) {
+      const embed = new EmbedBuilder()
+        .setColor(COLOR)
+        .setDescription('Usage: `!slap @user`');
+
+      return message.channel.send({ embeds: [embed] });
+    }
+
+    const slapGifs = [
+      'https://media3.giphy.com/media/OKnmnUs5sSQLxJjFKn/giphy.gif',
+      'https://media0.giphy.com/media/UiFBN1jLNRWl81pg37/giphy.gif',
+      'https://media0.giphy.com/media/0dVEafycjNCW3goIFp/giphy.gif',
+      'https://media1.giphy.com/media/yNHtpWe0Rd7Udargkd/giphy.gif',
+      'https://media2.giphy.com/media/Jv37XsZ9yQcg18IasJ/giphy.gif',
+      'https://media3.giphy.com/media/LpPsKOsf8cMSKOg38n/giphy.gif',
+      'https://media4.giphy.com/media/xwNLGUkvWOcn0VWfJ2/giphy.gif',
+      'https://media.giphy.com/media/Gf3AUz3eBNbOhcZ4k8/giphy.gif',
+      'https://media.giphy.com/media/j3i8ehuEXst7ZC4r2g/giphy.gif',
+      'https://media.giphy.com/media/k1uYB5rej3z9m/giphy.gif'
+    ];
+
+    const randomGif = slapGifs[
+      Math.floor(Math.random() * slapGifs.length)
+    ];
+
+    const embed = new EmbedBuilder()
+      .setColor(COLOR)
+      .setDescription(
+        `👋 **${message.author.username}** slapped **${target.username}**!`
+      )
+      .setImage(randomGif)
+      .setFooter({ text: 'VILE • Slap' })
+      .setTimestamp();
+
+    return message.channel.send({
+      embeds: [embed],
+      allowedMentions: { parse: [] }
+    });
   }
 
   // HUG
